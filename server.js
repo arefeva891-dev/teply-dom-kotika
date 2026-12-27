@@ -9,7 +9,11 @@ const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const UPLOADS_DIR = path.join(ROOT, 'uploads');
 const DATA_DIR = path.join(ROOT, 'data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
+const DB_FILE = fs.existsSync(path.join(PUBLIC_DIR, '..', 'data', 'db.json'))
+  ? path.join(DATA_DIR, 'db.json')
+  : fs.existsSync(path.join(ROOT, 'db.json'))
+    ? path.join(ROOT, 'db.json')
+    : path.join(DATA_DIR, 'db.json');
 
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -308,8 +312,30 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+function resolveStaticFile(safePath) {
+  const inPublic = path.join(PUBLIC_DIR, safePath);
+  if (inPublic.startsWith(PUBLIC_DIR) && fs.existsSync(inPublic) && fs.statSync(inPublic).isFile()) {
+    return inPublic;
+  }
+  const ext = path.extname(safePath).toLowerCase();
+  const baseName = path.basename(safePath);
+  const allowedRootFallback =
+    safePath === 'app.js' ||
+    safePath === 'styles.css' ||
+    ['.css', '.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg', '.ico'].includes(ext);
+  if (allowedRootFallback) {
+    const inRoot = path.join(ROOT, baseName);
+    if (fs.existsSync(inRoot) && fs.statSync(inRoot).isFile()) {
+      return inRoot;
+    }
+  }
+  return null;
+}
+
 function serveIndexHtml(req, res, urlObj) {
-  const indexPath = path.join(PUBLIC_DIR, 'index.html');
+  const pubIdx = path.join(PUBLIC_DIR, 'index.html');
+  const rootIdx = path.join(ROOT, 'index.html');
+  const indexPath = fs.existsSync(pubIdx) ? pubIdx : rootIdx;
   let html = fs.readFileSync(indexPath, 'utf8');
 
   const postId = urlObj.searchParams.get('post');
@@ -585,7 +611,8 @@ const server = http.createServer(async (req, res) => {
 
   // Download Word document
   if (req.method === 'GET' && pathname === '/download/project') {
-    const docPath = path.join(PUBLIC_DIR, 'project-vsu.docx');
+    const pubDoc = path.join(PUBLIC_DIR, 'project-vsu.docx');
+    const docPath = fs.existsSync(pubDoc) ? pubDoc : path.join(ROOT, 'project-vsu.docx');
     return serveFileWithRange(
       req,
       res,
@@ -609,12 +636,12 @@ const server = http.createServer(async (req, res) => {
     return serveIndexHtml(req, res, urlObj);
   }
 
-  // Serve static files from public/
+  // Serve static files from public/ (with root fallback for flat GitHub uploads)
   if (req.method === 'GET') {
     const rel = pathname.replace(/^\/+/, '');
     const safePath = path.normalize(rel).replace(/^(\.\.(\/|\\|$))+/, '');
-    const filePath = path.join(PUBLIC_DIR, safePath);
-    if (filePath.startsWith(PUBLIC_DIR) && fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+    const filePath = resolveStaticFile(safePath);
+    if (filePath) {
       const ext = path.extname(filePath).toLowerCase();
       const mime = MIME_MAP[ext] || 'application/octet-stream';
       return serveFileWithRange(req, res, filePath, mime, { 'Cache-Control': 'public, max-age=3600' });
