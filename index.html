@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тёплый дом для котика — домики своими руками за 1 день (Воронеж · ВГУ)</title>
+  <meta name="description" content="Открытый волонтерский проект студенток ФФП ВГУ: как легко, быстро и почти бесплатно сделать теплый домик для бездомного кота своими руками из материалов с Авито. Галерея фото и видео, советы и живой чат!" />
+
+  <!-- OpenGraph для красивого превью ссылки в Telegram и VK -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="__OG_TITLE__" />
+  <meta property="og:description" content="__OG_DESC__" />
+  <meta property="og:image" content="__OG_IMAGE__" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FDE8DF'/%3E%3Cpath d='M17 27l4-12 9 7h4l9-7 4 12c2 6 1 16-6 20-5 3-13 3-18 0-7-4-8-14-6-20z' fill='%23E2725B'/%3E%3Ccircle cx='25' cy='34' r='2.5' fill='%232E221D'/%3E%3Ccircle cx='39' cy='34' r='2.5' fill='%232E221D'/%3E%3Cpath d='M29 39q3 3 6 0' stroke='%23FFF9F2' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- НАВИГАЦИЯ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34">
+            <rect width="40" height="40" rx="12" fill="#FDE8DF"/>
+            <path d="M10 18l3-8 6 4.5h2L27 10l3 8c1.5 4.5.8 11-4.2 13.5-3.4 1.8-8.2 1.8-11.6 0C9.2 29 8.5 22.5 10 18z" fill="#E2725B"/>
+            <circle cx="16" cy="23" r="1.7" fill="#2E221D"/>
+            <circle cx="24" cy="23" r="1.7" fill="#2E221D"/>
+            <path d="M18.5 26.5q1.5 1.8 3 0" stroke="#FFF9F2" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Тёплый дом для котика</strong>
+          <small>Воронеж · ФФП ВГУ</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#guide">Сделай сам</a>
+        <a href="#gallery">Домики</a>
+        <a href="#tips">Советы</a>
+        <a href="#chat">Беседка 💬</a>
+        <a href="#about">О проекте</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-soft btn-sm" id="btnShareTop">🔗 Поделиться</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnOpenUploadTop">📸 Добавить домик</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO СЕКЦИЯ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot-live"></span>
+            🐾 Зооволонтерство · Воронеж · Открытый проект ВГУ
+          </div>
+          <h1>Подари бездомному котику <span class="highlight">тёплый дом</span> — легко, за 1 день и почти бесплатно</h1>
+          <p class="hero-lead">
+            Уютный открытый проект студенток 2 курса ФФП ВГУ <strong>Алины Пешковой</strong> и <strong>Софьи Анистратенко</strong>.
+            Собирайте бесплатные остатки материалов на Авито, делайте теплые домики своими руками по короткой инструкции и делитесь фото, видео и советами с другими неравнодушными!
+          </p>
+
+          <div class="hero-cta">
+            <a href="#guide" class="btn btn-primary btn-lg">🛠️ Инструкция за 1 день</a>
+            <button type="button" class="btn btn-secondary btn-lg" id="btnOpenUploadHero">📸 Отправить фото / видео</button>
+            <button type="button" class="btn btn-ghost btn-lg" id="btnShareHero">🔗 Поделиться ссылкой</button>
+          </div>
+
+          <div class="stats-row" aria-label="Статистика сообщества">
+            <div class="stat-pill">
+              <strong id="statPosts">3</strong>
+              <span>домиков в галерее</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="statCats">2</strong>
+              <span>котиков заселилось 😻</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="statTips">4</strong>
+              <span>полезных советов</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="statLikes">74</strong>
+              <span>мур-лайков ❤️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-frame">
+            <img src="/images/hero-cat-house.jpg" alt="Рыжий котик выглядывает из теплого деревянного домика с прозрачной шторкой зимой" class="hero-img" />
+            <div class="floating-badge badge-top">
+              <span>⏱️</span>
+              <div>
+                <strong>30–60 минут</strong>
+                <small>сборка 1 домика</small>
+              </div>
+            </div>
+            <div class="floating-badge badge-bottom">
+              <span>♻️</span>
+              <div>
+                <strong>0–620 ₽ за домик</strong>
+                <small>материалы с Авито даром</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНАЯ ИНСТРУКЦИЯ «СДЕЛАЙ САМ ЗА 1 ДЕНЬ» -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">📖 Открытое руководство для каждого</span>
+          <h2>Сделай тёплый домик своими руками за 1 день</h2>
+          <p>Подходит и для групповой волонтерской акции, и для самостоятельной сборки дома. Выберите удобный вариант конструкции из того, что удалось найти бесплатно на Авито!</p>
+        </div>
+
+        <div class="guide-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-variant="plastic" role="tab" aria-selected="true">
+            📦 Вариант 1: Из пластикового бака
+            <span>30–40 минут · самый быстрый</span>
+          </button>
+          <button type="button" class="tab-btn" data-variant="wood" role="tab" aria-selected="false">
+            🪵 Вариант 2: Из фанеры / OSB
+            <span>45–60 минут · из остатков ремонта</span>
+          </button>
+        </div>
+
+        <div class="guide-grid">
+          <!-- Левая колонка: чертеж + чеклист -->
+          <div class="card guide-main-card">
+            <div class="blueprint-wrap">
+              <img id="blueprintImg" src="/schemas/cat-plastic.png" alt="Схема домика для кошки в разрезе" class="blueprint-img" title="Нажмите, чтобы увеличить чертеж" />
+              <button type="button" class="zoom-hint" id="btnZoomBlueprint">🔍 Увеличить схему</button>
+            </div>
+
+            <div class="checklist-header">
+              <h3>Пошаговый чек-лист сборки</h3>
+              <span class="progress-label" id="progressLabel">Готовность: 0 из 6 шагов</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <ul class="checklist" id="checklistContainer"></ul>
+          </div>
+
+          <!-- Правая колонка: калькулятор + Авито + 3 ошибки -->
+          <div class="guide-side">
+            <!-- Калькулятор экономии -->
+            <div class="card calc-card">
+              <div class="card-badge sage">♻️ Калькулятор «Сделай почти бесплатно»</div>
+              <h3>Отметьте, что уже нашли на Авито или дома:</h3>
+              <div class="calc-options" id="calcOptions">
+                <label class="calc-check">
+                  <input type="checkbox" data-save="1800" checked />
+                  <span><strong>Пластиковый бак / фанера с Авито</strong><small>бесплатно в «Отдам даром»</small></span>
+                </label>
+                <label class="calc-check">
+                  <input type="checkbox" data-save="950" />
+                  <span><strong>Остатки пеноплекса / утеплителя</strong><small>часто отдают после ремонта</small></span>
+                </label>
+                <label class="calc-check">
+                  <input type="checkbox" data-save="400" />
+                  <span><strong>Пленка / скотч / саморезы дома</strong><small>остатки хозяйственных запасов</small></span>
+                </label>
+                <label class="calc-check">
+                  <input type="checkbox" data-save="350" />
+                  <span><strong>Сухая солома (дача / фермеры)</strong><small>главный зимний утеплитель</small></span>
+                </label>
+              </div>
+              <div class="calc-result">
+                <div>
+                  <span class="calc-caption">Ваша примерная стоимость:</span>
+                  <strong class="calc-price" id="calcPrice">1 700 ₽</strong>
+                </div>
+                <div class="calc-saving">
+                  <span>Экономия к зоомагазину:</span>
+                  <strong id="calcSaved">1 500 ₽</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Авито помощник -->
+            <div class="card avito-card">
+              <div class="card-badge peach">🔎 Поиск материалов на Авито (1–2 дня)</div>
+              <h3>Готовые запросы и шаблон сообщения</h3>
+              <p class="small-muted">Поставьте в Авито фильтр <strong>«Бесплатно» / «Отдам даром»</strong> по вашему городу и сохраните запросы:</p>
+              <div class="avito-tags">
+                <span>обрезки фанеры</span>
+                <span>остатки OSB</span>
+                <span>пластиковый бак</span>
+                <span>остатки пеноплекса</span>
+                <span>поддоны даром</span>
+                <span>доски после ремонта</span>
+              </div>
+              <div class="avito-actions">
+                <button type="button" class="btn btn-soft btn-sm" id="btnCopyAvitoQuery">📋 Скопировать запросы</button>
+                <button type="button" class="btn btn-soft btn-sm" id="btnCopyDonorMsg">💌 Скопировать сообщение дарителю</button>
+              </div>
+            </div>
+
+            <!-- 3 главные ошибки -->
+            <div class="card warn-card">
+              <div class="card-badge amber">⚠️ 3 главные ошибки новичков</div>
+              <ul class="warn-list">
+                <li><strong>НЕ кладите пледы, куртки и опилки!</strong> Ткань впитывает влагу и замерзает ледяной коркой. Только <strong>сухая солома</strong>!</li>
+                <li><strong>Никаких гвоздей внутри и резкой краски.</strong> Проверяйте каждый б/у обрезок и заклеивайте острые края.</li>
+                <li><strong>Не ставьте прямо на землю!</strong> Поднимите домик на 2 кирпича (5–10 см) в тихом месте вдали от дорог и детских площадок.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ГАЛЕРЕЯ ФОТО И ВИДЕО ДОМИКОВ -->
+    <section id="gallery" class="section section-tinted">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-tag">📸🎬 Галерея сообщества</span>
+            <h2>Домики и котики наших участников</h2>
+            <p>Загружайте фото и короткие видео своих домиков, ставьте мур-лайки, комментируйте и делитесь понравившимися идеями по ссылке!</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="btnOpenUploadGallery">➕ Загрузить фото / видео</button>
+        </div>
+
+        <div class="filter-bar" id="galleryFilters">
+          <button type="button" class="chip active" data-filter="all">Все публикации</button>
+          <button type="button" class="chip" data-filter="cat">Котик заселился 😻</button>
+          <button type="button" class="chip" data-filter="video">Видео 🎬</button>
+          <button type="button" class="chip" data-filter="plastic">Из пластикового бака</button>
+          <button type="button" class="chip" data-filter="wood">Из фанеры / OSB</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Карточки подгружаются из /api/posts -->
+        </div>
+      </div>
+    </section>
+
+    <!-- СТЕНА ПОЛЕЗНЫХ СОВЕТОВ -->
+    <section id="tips" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <span class="section-tag">💡 Копилка опыта</span>
+            <h2>Советы и лайфхаки волонтеров</h2>
+            <p>Проверенные хитрости по сборке, поиску материалов на Авито и заселению котиков. Поделитесь своим открытием — оно поможет другим!</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-lg" id="btnOpenTipModal">💡 Добавить свой совет</button>
+        </div>
+
+        <div class="filter-bar" id="tipsFilters">
+          <button type="button" class="chip active" data-cat="all">Все советы</button>
+          <button type="button" class="chip" data-cat="Авито и материалы">Авито и материалы</button>
+          <button type="button" class="chip" data-cat="Тепло и солома">Тепло и солома</button>
+          <button type="button" class="chip" data-cat="Где поставить">Где поставить</button>
+          <button type="button" class="chip" data-cat="Как приучить котика">Как приучить котика</button>
+        </div>
+
+        <div class="tips-grid" id="tipsGrid">
+          <!-- Карточки советов из /api/tips -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ЖИВОЙ ЧАТ «КОШАЧЬЯ БЕСЕДКА» -->
+    <section id="chat" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">💬 Общение в реальном времени</span>
+          <h2>Кошачья беседка волонтеров</h2>
+          <p>Обсуждайте сборки, подсказывайте друг другу свежие бесплатные объявления на Авито в вашем районе, делитесь радостью от заселения котиков!</p>
+        </div>
+
+        <div class="chat-shell card">
+          <div class="chat-topbar">
+            <div class="chat-title">
+              <span class="dot-live"></span>
+              <strong>Общий чат проекта «Тёплый дом для котика»</strong>
+            </div>
+            <div class="chat-profile">
+              <label for="chatNameInput" class="sr-only">Ваше имя</label>
+              <input type="text" id="chatNameInput" class="input-compact" placeholder="Ваше имя (например, Алина)" maxlength="40" />
+              <div class="avatar-picker" id="avatarPicker" role="radiogroup" aria-label="Выберите аватар">
+                <button type="button" class="av-btn active" data-av="🐱">🐱</button>
+                <button type="button" class="av-btn" data-av="😺">😺</button>
+                <button type="button" class="av-btn" data-av="😻">😻</button>
+                <button type="button" class="av-btn" data-av="🧡">🧡</button>
+                <button type="button" class="av-btn" data-av="🐾">🐾</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <!-- Сообщения из /api/chat -->
+          </div>
+
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatTextInput" placeholder="Напишите сообщение, вопрос или поделитесь находкой с Авито..." maxlength="450" required autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Отправить 🐾</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- О ПРОЕКТЕ И АВТОРАХ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-card card">
+          <div class="about-grid">
+            <div class="about-visual">
+              <img src="/images/card-diy-workshop.jpg" alt="Студентки собирают теплый домик для котика своими руками" class="about-img" />
+            </div>
+            <div class="about-content">
+              <span class="section-tag">🎓 О нашем проекте</span>
+              <h2>Создано с любовью к котикам в Воронеже</h2>
+              <p>
+                Проект <strong>«Тёплый дом для котика»</strong> разработан в рамках направления <strong>зооволонтерства</strong> студентками 2 курса <strong>факультета философии и психологии Воронежского государственного университета (ВГУ)</strong> (психолого-педагогическое направление):
+              </p>
+              <div class="authors-chips">
+                <div class="author-pill">🧡 Пешкова Алина Олеговна</div>
+                <div class="author-pill">😺 Анистратенко Софья Андреевна</div>
+              </div>
+              <p>
+                Мы верим, что добрые дела должны быть простыми и доступными каждому. Наш проект рассчитан на <strong>1 месяц</strong> (1 домик делается за 1 день, поиск бесплатных материалов на Авито занимает 1–2 дня) и задуман не только для командной работы, но и как открытая площадка, где любой желающий может изучить чертежи, поделиться своими фото/видео и найти друзей-единомышленников.
+              </p>
+              <div class="about-actions">
+                <a href="/download/project" class="btn btn-primary">📄 Скачать полный паспорт проекта (.docx)</a>
+                <button type="button" class="btn btn-soft" id="btnShareAbout">🔗 Рассказать друзьям</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>🐾 <strong>«Тёплый дом для котика»</strong> · Зооволонтерский проект ФФП ВГУ (г. Воронеж)</p>
+      <p class="footer-sub">Сделано с теплом для бездомных котиков и всех неравнодушных людей · 2026/2027</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНЫЕ ОКНА -->
+  <!-- ========================================================= -->
+
+  <!-- 1. Модалка загрузки фото / видео домика -->
+  <div class="modal-backdrop" id="uploadModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+      <div class="modal-header">
+        <h3 id="uploadModalTitle">📸 Поделиться своим домиком</h3>
+        <button type="button" class="modal-close" data-close="uploadModal" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="uploadForm" class="modal-body">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Ваше имя *</span>
+            <input type="text" id="upAuthor" placeholder="Например, Катя" maxlength="60" required />
+          </label>
+          <label class="field">
+            <span>Город / район</span>
+            <input type="text" id="upLocation" placeholder="Например, Коминтерновский р-н, Воронеж" maxlength="80" value="Воронеж" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Название публикации *</span>
+          <input type="text" id="upTitle" placeholder="Например, Домик «Персик» из пластикового бака" maxlength="100" required />
+        </label>
+
+        <label class="field">
+          <span>Тип конструкции</span>
+          <select id="upType">
+            <option value="plastic">📦 Термобокс из пластикового бака</option>
+            <option value="wood">🪵 Деревянный / из фанеры или OSB</option>
+            <option value="custom">✨ Свой оригинальный вариант</option>
+          </select>
+        </label>
+
+        <div class="field">
+          <span>Фото или видео домика (JPG, PNG, WebP, MP4, WebM, MOV — до 45 МБ) *</span>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="upFile" accept="image/*,video/*" required />
+            <div class="dropzone-ui" id="dropzoneUi">
+              <span class="dz-icon">🖼️🎬</span>
+              <strong>Нажмите или перетащите сюда фото / видео</strong>
+              <small>Файл загрузится на сайт и сразу появится в галерее</small>
+            </div>
+            <div class="upload-preview" id="uploadPreview" hidden></div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Расскажите, как собирали и сколько времени ушло *</span>
+          <textarea id="upDesc" rows="3" placeholder="Какие материалы взяли с Авито, сколько заняла сборка, как отреагировал котик..." maxlength="800" required></textarea>
+        </label>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="upCatMoved" checked />
+          <span>Котик уже заселился и оценил домик! 😻</span>
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="uploadModal">Отмена</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitPost">Опубликовать в галерее 🐾</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Модалка просмотра публикации и комментариев -->
+  <div class="modal-backdrop" id="postModal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+      <div class="modal-header">
+        <h3 id="postModalTitle">Публикация</h3>
+        <button type="button" class="modal-close" data-close="postModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body" id="postModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 3. Модалка добавления совета -->
+  <div class="modal-backdrop" id="tipModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle">
+      <div class="modal-header">
+        <h3 id="tipModalTitle">💡 Поделиться полезным советом</h3>
+        <button type="button" class="modal-close" data-close="tipModal" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="tipForm" class="modal-body">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Ваше имя *</span>
+            <input type="text" id="tipAuthor" placeholder="Например, Андрей (Воронеж)" maxlength="60" required />
+          </label>
+          <label class="field">
+            <span>Тема совета</span>
+            <select id="tipCategory">
+              <option value="Авито и материалы">Авито и материалы</option>
+              <option value="Тепло и солома">Тепло и солома</option>
+              <option value="Где поставить">Где поставить</option>
+              <option value="Как приучить котика">Как приучить котика</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Краткий заголовок совета *</span>
+          <input type="text" id="tipTitle" placeholder="Например, Как закрепить шторку, чтобы не отрывало ветром" maxlength="100" required />
+        </label>
+        <label class="field">
+          <span>Подробности *</span>
+          <textarea id="tipText" rows="4" placeholder="Опишите ваш лайфхак — он поможет другим волонтерам сделать домик еще уютнее!" maxlength="600" required></textarea>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="tipModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Опубликовать совет 💡</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Модалка «Поделиться ссылкой» -->
+  <div class="modal-backdrop" id="shareModal" hidden>
+    <div class="modal-card modal-compact" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-header">
+        <h3 id="shareModalTitle">🔗 Поделиться проектом</h3>
+        <button type="button" class="modal-close" data-close="shareModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="small-muted">Отправьте эту ссылку друзьям, одногруппникам или соседям — вместе мы поможем большему числу котиков пережить морозы!</p>
+        <div class="share-link-box">
+          <input type="text" id="shareUrlInput" readonly />
+          <button type="button" class="btn btn-primary btn-sm" id="btnCopyShareLink">Скопировать</button>
+        </div>
+        <div class="share-buttons">
+          <a id="shareTgLink" href="#" target="_blank" rel="noopener" class="btn btn-soft">✈️ Telegram</a>
+          <a id="shareVkLink" href="#" target="_blank" rel="noopener" class="btn btn-soft">💙 ВКонтакте</a>
+          <a id="shareWaLink" href="#" target="_blank" rel="noopener" class="btn btn-soft">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Лайтбокс чертежа -->
+  <div class="modal-backdrop" id="lightboxModal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-label="Просмотр схемы">
+      <div class="modal-header">
+        <h3 id="lightboxTitle">Схема домика в разрезе</h3>
+        <button type="button" class="modal-close" data-close="lightboxModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body lightbox-body">
+        <img id="lightboxImg" src="" alt="Увеличенная схема домика" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомления (тосты) -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
